@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "1.7.0"
+  version: "2.0.0"
 
 package:
   name: chonkie
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/c/chonkie/chonkie-${{ version }}.tar.gz
-  sha256: 4352aa214b66376c32523e524b94b7f1456a5e7611c48037dadb45e46f436b18
+  sha256: 55ddb37c80e1c313893d1f99bf675b8531bbd61ee7a466b6abeef07ea8ebfddc
 
 build:
   number: 0
@@ -61,7 +61,8 @@ tests:
       content:
         - if: win
           then:
-            - pytest tests/ -vv --deselect tests/test_utils.py::test_hubbie_get_recipe_path --deselect tests/test_utils.py::test_hubbie_validate_recipe --deselect tests/test_pipeline.py::TestPipelineMarkdownModalities::test_markdown_with_recursive_and_code_chunkers --deselect tests/test_pipeline.py::TestPipelineMarkdownModalities::test_markdown_all_modalities
+            - pytest tests/ -vv --deselect tests/test_utils.py::test_hubbie_get_recipe_path --deselect tests/test_utils.py::test_hubbie_validate_recipe --deselect tests/test_pipeline.py::TestPipelineMarkdownModalities::test_markdown_with_recursive_and_code_chunkers --deselect 
+              tests/test_pipeline.py::TestPipelineMarkdownModalities::test_markdown_all_modalities
           else:
             - pytest tests/ -vv --deselect tests/test_utils.py::test_hubbie_get_recipe_path --deselect tests/test_utils.py::test_hubbie_validate_recipe
 
